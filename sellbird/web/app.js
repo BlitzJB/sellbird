@@ -1688,6 +1688,7 @@ async function loadSettings() {
   savedPh('imap-pass', data.imap_password_set, 'Same as SMTP password');
   document.getElementById('imap-same-pass').checked = !data.imap_password_set;
   savedPh('instantly-key', data.instantly_api_key_set, 'Enter your Instantly API key');
+  savedPh('resend-key', data.resend_api_key_set, 'Enter your Resend API key');
   savedPh('reoon-key', data.reoon_api_key_set, '600 free/mo, reoon.com/email-verifier');
   savedPh('zerobounce-key', data.zerobounce_api_key_set, '100 free/mo, best for M365/Workspace catch-alls');
   savedPh('hunter-key', data.hunter_api_key_set, '50 free/mo + email-pattern lookup');
@@ -1711,6 +1712,7 @@ async function loadSettings() {
     else if (data.m365_client_id) { m.className = 'email-tag risky'; m.textContent = 'sign in under Inboxes'; }
     else { m.className = 'email-tag guess'; m.textContent = 'not set up'; }
   }
+  tag('resend-status', data.resend_api_key_set, 'set');
   tag('reoon-status', data.reoon_api_key_set, 'set');
   tag('zerobounce-status', data.zerobounce_api_key_set, 'set');
   tag('hunter-status', data.hunter_api_key_set, 'set');
@@ -1741,6 +1743,12 @@ function saveSmtp() {
   if (imapPass) payload.IMAP_PASSWORD = imapPass;
   else if (document.getElementById('imap-same-pass').checked) payload.IMAP_PASSWORD = '';
   saveEnv(payload, 'SMTP settings saved.').then(loadSettings);
+}
+
+function saveResend() {
+  const key = document.getElementById('resend-key').value.trim();
+  if (!key) { showToast('Paste the Resend API key first.', 'error'); return; }
+  saveEnv({RESEND_API_KEY: key}, 'Resend key saved.').then(loadSettings);
 }
 
 function saveMicrosoft() {

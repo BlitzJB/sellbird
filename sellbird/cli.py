@@ -531,6 +531,18 @@ def cmd_microsoft(args):
         asyncio.run(_test())
 
 
+def cmd_resend(args):
+    """Check the Resend key, and that the sending domain can receive replies."""
+    from sellbird.config import load_config, load_env
+    from sellbird.integrations.resend import ResendProvider
+
+    async def _test():
+        ok, detail = await ResendProvider(load_config(), load_env()).test_connection()
+        print(f"\n  {'✓' if ok else '✗'} {detail}\n")
+        sys.exit(0 if ok else 1)
+    asyncio.run(_test())
+
+
 def cmd_outbox(args):
     """Review and approve queued outgoing emails."""
     from sellbird.state import StateManager
@@ -1419,6 +1431,11 @@ def main():
     sub.add_argument("microsoft_action", choices=["auth", "test"],
                      help="auth: one-time sign-in; test: verify connection")
     sub.set_defaults(func=cmd_microsoft)
+
+    # sellbird resend test
+    sub = subparsers.add_parser("resend", help="Resend provider setup")
+    sub.add_argument("resend_action", choices=["test"], help="test: verify connection")
+    sub.set_defaults(func=cmd_resend)
 
     # sellbird outbox
     sub = subparsers.add_parser("outbox", help="Review/approve queued emails")

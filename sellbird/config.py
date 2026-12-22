@@ -257,8 +257,8 @@ class SignatureConfig(BaseModel):
 class EmailChannelConfig(BaseModel):
     enabled: bool = True
     # "instantly" (legacy), "gmail" (Gmail/Workspace via API — recommended),
-    # "microsoft" (Microsoft 365 / Outlook via Graph), or "smtp" (any
-    # SMTP+IMAP mailbox: AgentMail, Fastmail, ...)
+    # "microsoft" (Microsoft 365 / Outlook via Graph), "smtp" (any
+    # SMTP+IMAP mailbox: AgentMail, Fastmail, ...), or "resend" (Resend's API)
     provider: str = "instantly"
     max_daily_sends: int = 50
     # Each extra sending inbox's daily cold-email cap (sellbird inboxes),
@@ -952,6 +952,8 @@ class EnvConfig(BaseModel):
     # Microsoft 365 (channels.email.provider: microsoft)
     m365_client_id: str = ""
     m365_tenant_id: str = ""
+    # Resend (channels.email.provider: resend)
+    resend_api_key: str = ""
     # Optional: only used when compliance.precleared.enabled is true.
     precleared_api_key: str = ""
 
@@ -1096,6 +1098,7 @@ def load_env() -> EnvConfig:
         imap_password=os.getenv("IMAP_PASSWORD", "").strip(),
         m365_client_id=os.getenv("M365_CLIENT_ID", "").strip(),
         m365_tenant_id=os.getenv("M365_TENANT_ID", "").strip(),
+        resend_api_key=os.getenv("RESEND_API_KEY", "").strip(),
         precleared_api_key=os.getenv("PRECLEARED_API_KEY", "").strip(),
     )
     return env
