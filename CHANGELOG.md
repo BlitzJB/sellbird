@@ -9,6 +9,11 @@ minor versions can still change behaviour.
 
 ### Added
 
+- **Send through Resend, and read the replies.** `channels.email.provider:
+  resend` uses Resend's API for both, since its SMTP is send-only. Bounces and
+  spam complaints stop that person's emails. Sending is held while the domain
+  can't receive, so a reply is never missed. `sellbird resend test` checks it.
+
 - **OpenStreetMap finds restaurants and cafes.** The free source had no
   food-and-drink categories, so an ICP of restaurants or cafes stopped with
   "OpenStreetMap has no category". `restaurant`, `cafe` and `coffee` now map

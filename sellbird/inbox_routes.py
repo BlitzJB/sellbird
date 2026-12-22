@@ -52,6 +52,8 @@ MAIN_CONNECT_HINTS = {
     "microsoft": "Sign in with Microsoft below as this address (or run `sellbird microsoft auth`).",
     "smtp": "Fill in the SMTP settings under channels.email in sellbird.yaml and the "
             "password in .env, then run `sellbird doctor`.",
+    "resend": "Add a Resend API key with Full access under Set up, Sending and keys, "
+              "then run `sellbird resend test`.",
 }
 
 

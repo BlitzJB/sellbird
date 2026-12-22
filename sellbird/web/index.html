@@ -545,6 +545,19 @@
 
     <div class="settings-row">
       <div>
+        <h3>Resend <span id="resend-status" class="email-tag"></span></h3>
+        <p class="desc">Sends from a domain verified in Resend and reads the replies there. Turn on receiving for that domain in Resend, and create the key with Full access: a sending-only key can't read replies.</p>
+      </div>
+      <div class="fields">
+        <div class="form-group"><label class="form-label" for="resend-key">API key</label>
+          <div class="with-btn"><input type="password" class="form-input" id="resend-key" placeholder="Enter your Resend API key" autocomplete="off">
+            <button class="btn btn-secondary" onclick="toggleVisibility('resend-key')">Show</button></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveResend()">Save Resend</button>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div>
         <h3>Microsoft 365 / Outlook <span id="m365-status" class="email-tag"></span></h3>
         <p class="desc">Microsoft turned off password sign-in for IMAP, so Outlook mailboxes connect with OAuth. In <a href="https://entra.microsoft.com" target="_blank" rel="noopener noreferrer">Entra</a> → App registrations, register an app for your organization only and add the redirect URI <code>http://localhost:8766</code> as "Public client/native". Paste both IDs here, save, then sign in under Set up, Inboxes (or run <code>sellbird microsoft auth</code>). No client secret is needed.</p>
       </div>
